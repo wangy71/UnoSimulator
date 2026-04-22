@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UNO Mini Simulator</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>UNO Mini Simulator</h1>
+      <p>单模块 Arduino UNO + 按钮/LED/2位共阳数码管（简化版）</p>
+    </header>
+
+    <section class="controls">
+      <label class="file-picker">
+        加载 HEX
+        <input id="hexInput" type="file" accept=".hex" />
+      </label>
+      <button id="runBtn">运行</button>
+      <button id="stopBtn">停止</button>
+      <button id="resetBtn">复位</button>
+      <span id="status">状态：未加载</span>
+    </section>
+
+    <main>
+      <aside>
+        <h2>元件库</h2>
+        <div class="toolbox-group">
+          <button data-add="button">+ 轻触按钮</button>
+          <button data-add="led">+ 多色 LED</button>
+          <button data-add="segment">+ 2位共阳数码管</button>
+        </div>
+        <p>限制：按钮 2-4 个，LED 3-8 个，数码管固定 1 个（2位）。</p>
+        <p>连线：点击一个引脚，再点击另一个引脚完成连线。</p>
+      </aside>
+
+      <section class="board-wrap">
+        <svg id="wires"></svg>
+        <div id="board"></div>
+      </section>
+    </main>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
